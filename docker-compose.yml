@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  fotoowl:
+    build: .
+    container_name: fotoowl-ai
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./images:/app/images
+      - ./output:/app/output
+
+    command: python main.py
